@@ -1,0 +1,45 @@
+---
+title: "US Domestic Flight Delay Analysis"
+subtitle: "Data storytelling, exploratory analysis, and interactive multi-view visualizations of flight delay drivers."
+date: "2026-12-01"
+---
+
+<span class="evidence-kicker">Case Study 02 · Python / Altair / Quarto</span>
+
+![](../images/airline.jpg){fig-alt="American Airlines jet in flight" style="width:100%; max-height:400px; object-fit:cover; border-radius:10px; border:1px solid var(--border-subtle); margin-bottom:1.5rem;"}
+
+<div class="action-bar" style="margin-bottom:2rem;">
+  <a class="btn-primary-c" href="#">Live Report ↗</a>
+  <a class="btn-ghost-c" href="#">GitHub Repository</a>
+</div>
+
+## Skills &amp; Methods
+
+* **Data Storytelling &amp; Visualization**
+* **Interactive Dashboards**
+* **Initial Data Profiling**
+* **Data Cleaning, Wrangling &amp; Manipulation**
+* **Exploratory Data Analysis (EDA)**
+
+## Full Technical Stack (Details on Demand)
+
+<details class="stack-drawer">
+  <summary>Languages &amp; Tools</summary>
+  <div class="drawer-body">
+    <strong>Python</strong> · <strong>JupyterLab</strong> · <strong>Positron</strong> · <strong>Git</strong> · <strong>GitHub</strong> · <strong>Quarto</strong>
+  </div>
+</details>
+
+<details class="stack-drawer">
+  <summary>Libraries (3)</summary>
+  <div class="drawer-body">
+    <ol>
+      <li><code>Pandas</code> (Data wrangling)</li>
+      <li><code>Altair</code> (Data visualization)</li>
+      <li><code>NumPy</code></li>
+    </ol>
+  </div>
+</details>
+
+
+<p style="margin-top:2rem;"><a href="../index.qmd#projects">← Back to Featured Case Studies</a></p>

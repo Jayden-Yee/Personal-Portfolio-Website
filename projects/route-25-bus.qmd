@@ -1,0 +1,102 @@
+---
+title: "Route 25 Bus to UBC Arrival Delay Analysis"
+subtitle: "Primary data collection, automated profiling, non-parametric inference, Random Forest importance, and interactive Shinylive dashboard."
+date: "2026-12-01"
+---
+
+<span class="evidence-kicker">Case Study 01 · R / Quarto / Shinylive</span>
+
+![](../images/bus.jpg){fig-alt="TransLink Route 25 articulated bus at night" style="width:100%; max-height:400px; object-fit:cover; border-radius:10px; border:1px solid var(--border-subtle); margin-bottom:1.5rem;"}
+
+<div class="action-bar" style="margin-bottom:2rem;">
+  <a class="btn-primary-c" href="#">Live Report ↗</a>
+  <a class="btn-ghost-c" href="#">GitHub Repository</a>
+</div>
+
+## Skills &amp; Methods
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+**Workflow &amp; Engineering**
+
+* Data Science Workflow &amp; Study Design
+* Data Collection &amp; Research
+* Initial Data Profiling &amp; Automation
+* Data Cleaning &amp; Quality Assessment
+* Exploratory Data Analysis (EDA)
+* Interactive Dashboard &amp; Version Control
+:::
+::: {.g-col-12 .g-col-md-6}
+**Statistics &amp; Machine Learning**
+
+* Statistical Inference &amp; Hypothesis Testing (Wilcoxon rank-sums, Kruskal-Wallis, Spearman)
+* Model Diagnostics
+* Multiple Testing Correction (Bonferroni)
+* Random Forest model (for feature importance)
+* Statistical Prediction (95% prediction interval)
+:::
+:::
+
+## Full Technical Stack (Details on Demand)
+
+<details class="stack-drawer">
+  <summary>Languages &amp; Tools</summary>
+  <div class="drawer-body">
+    <strong>R</strong> · <strong>Quarto</strong> · <strong>Git</strong> · <strong>GitHub</strong> · <strong>RStudio</strong> · <strong>Positron</strong>
+  </div>
+</details>
+
+<details class="stack-drawer">
+  <summary>Data Wrangling &amp; Cleaning Libraries (6)</summary>
+  <div class="drawer-body">
+    <ul>
+      <li><code>arrow</code> – Fast reading and writing of CSV files.</li>
+      <li><code>dplyr</code> – Data manipulation, filtering, recoding, and summarizing.</li>
+      <li><code>stringr</code> – String cleaning and text standardization.</li>
+      <li><code>purrr</code> – Mapping over each column for profiling checks.</li>
+      <li><code>hms</code> – Parsing and handling time-of-day (<code>HH:MM</code>) values.</li>
+      <li><code>naniar</code> – Exploring and visualizing missing data patterns.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="stack-drawer">
+  <summary>Data Visualization &amp; Interactive Apps (7)</summary>
+  <div class="drawer-body">
+    <ul>
+      <li><code>ggplot2</code> – Constructing visualizations.</li>
+      <li><code>GGally</code> – Creating a multi-variable pairs plot of predictors against <code>delay_minutes</code>.</li>
+      <li><code>shiny</code> – Building the interactive quantitative distribution profiling app.</li>
+      <li><code>bslib</code> – Modern Bootstrap theming and layout components for Shiny apps.</li>
+      <li><code>hrbrthemes</code> – Clean, typography-focused ggplot2 themes.</li>
+      <li><code>ggiraph</code> – Adding interactive tooltips and hover effects to ggplot2 charts.</li>
+      <li><code>shinylive</code> – Dynamic rendering of Shiny Apps in a Quarto document.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="stack-drawer">
+  <summary>Statistical Analysis Libraries (2)</summary>
+  <div class="drawer-body">
+    <ul>
+      <li><code>randomForest</code> – Fitting the random forest model for variable importance verification.</li>
+      <li><code>stats</code> (base R) – Non-parametric hypothesis tests (<code>wilcox.test</code>, <code>kruskal.test</code>, <code>cor.test</code>), Bonferroni correction (<code>p.adjust</code>), and empirical prediction intervals (<code>quantile</code>).</li>
+    </ul>
+  </div>
+</details>
+
+<details class="stack-drawer">
+  <summary>Formatting &amp; Rendering Libraries (5)</summary>
+  <div class="drawer-body">
+    <ul>
+      <li><code>cli</code> – Clean, formatted command-line diagnostic output.</li>
+      <li><code>quarto</code> – Rendering programmatic outputs in a full report.</li>
+      <li><code>fansi</code> – Handling ANSI-colored text output inside reports.</li>
+      <li><code>knitr</code> – Dynamic table creation and rendering in Quarto.</li>
+      <li><code>kableExtra</code> – Formatting and styling HTML tables.</li>
+    </ul>
+  </div>
+</details>
+
+
+<p style="margin-top:2rem;"><a href="../index.qmd#projects">← Back to Featured Case Studies</a></p>

@@ -1,0 +1,233 @@
+---
+title: "My Data Science Workflow"
+page-layout: article
+toc: true
+toc-title: "Stages"
+toc-depth: 2
+---
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+  h2 {
+    color: #1F6FA5;
+    border-bottom: none;
+    font-size: 1.25rem;
+    margin-bottom: 0;
+  }
+
+  h2 + ul {
+    margin-top: 0.25rem;
+  }
+
+  /* Make the right-side "Stages" TOC much easier to scan */
+  #TOC,
+  #TOC .nav-link,
+  nav[role="doc-toc"] .nav-link {
+    font-family: 'Atkinson Hyperlegible', 'Inter', system-ui, -apple-system, sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #TOC .nav-link.active {
+    font-weight: 700;
+  }
+</style>
+
+## Before you even look at the dataset
+
+- **Problem framing and context**  
+  - Ask yourself the **who, what, when, where, why, and how** of the data collection process  
+  - **Identify the audience**:  
+    - A **role** you could name and find, not “the general public”   
+    - **What do they already know?** The domain, and to what level. Reading charts is a separate skill: a doctor can be a domain expert and a chart beginner   
+    - **Why are they here?** For interest and enjoyment, or for work and research   
+    - **What will they do with it?** Make a decision, or make sense of the data   
+  - **Identify the goal:**  
+    - Why are you looking at this dataset?
+
+## Whenever you meet a new dataset, you do these things
+
+- **Initial data profiling**:  
+  - How many **rows (sample size) and columns (attributes)** does the dataset have, what does each **row represent**, and what is the **unique key** to identify an observation  
+  - In a table:  
+    - Identify the **attribute type**: Nominal, Ordinal, Quantitative (ratio/interval), Temporal (linear/cyclic and format)  
+    - Identify the **semantics** of each attribute. The real semantics, not what you think it means, including **category** and **NA meanings.**  
+    - Identify **cardinality** (the number of distinct values an attribute takes)  
+      - **number of levels** for nominal/ordinal data  
+      - **range with units**, plus whether it’s **discrete or continuous**, for quantitative data  
+      - **range** and **step** for temporal data   
+    - Identify the **distribution** of each attribute  
+      - **Count** and **proportion** for each category for nominal/ordinal data  
+      - **Center, skewness,** and **modality** for quantitative and temporal data
+
+| Column | Type | Semantic | Cardinality | Distribution |
+| ----- | ----- | ----- | ----- | ----- |
+| **trainee\_driver** | Nominal | Whether there is a person with an orange vest monitoring the bus driver. NA if not recorded. | **2** (yes, no) | **no:**<br>68 (93.2%)<br>**yes:**<br>4 (5.5%)<br>**NA:**<br>1 (1.4%) |
+
+- **Inspect data quality**:   
+  - **Data cleaning:**  
+    - Are the attributes of the **right type**  
+    - What is **duplicated**  
+    - Are there **placeholder** values (i.e. -999 for not recorded)  
+    - Are values **standardized**   
+    - Are column and value names **accurate (**do they **mean** what they **should mean**)  
+    - What is **impossible**  
+  - **Data quality check**:  
+    - What is **missing**  
+      - Is the **difference** big enough?   
+      - Is the **group** big enough?   
+      - Check **missingness mechanisms** (MCAR, MAR, MNAR)  
+        - If you found a missingness pattern: say how much, where, and the likely cause, with your evidence   
+    - Look at the **distribution** of each attribute  
+      - Are any attributes severely **unbalanced**?  
+      - Are there values that **rarely appear**?  
+      - Are there any **outliers**  
+    - Are there **inconsistencies** or **issues** with the way the **data was collected?**
+
+## EDA
+
+- Identify potential **preliminary questions** for exploration  
+- Identify **action on target**:   
+  - **Action**: What you are doing   
+    - Retrieve Value, Filter, Compute Derived Value, Find Extremum  
+    - Sort, Determine Range, Characterize Distribution  
+    - Find Anomalies, Cluster, and Correlate  
+  - **Target**: What you are doing it to (i.e. gross income)  
+- Use both **numbers and pictures** (some don’t need a chart)  
+- Ask what the **limitations** of your question are (A limit is a gap between the question you asked and what was recorded)  
+  - **Concept**: Is the thing you care about in here, or only a stand-in for it?  
+  - **Coverage**: Who is in this dataset, and who never was?  
+  - **Resolution**: Is it recorded finely enough for the grain of your question?  
+  - **Meaning**: Does a recorded value mean what it appears to mean?  
+- **Select** and **refine** the **research questions** to match what the data can **actually support** 
+
+## Statistical modelling
+
+- **Choose a model**  
+  - Identify the **type of question** you are asking   
+    - **Inferential** (i.e. Does the Route 25 bus arrival delay differ between rainy days and clear days?)  
+      - Determine the **response** variable (type and distribution) and the **predictors** (type, number of predictors, number and size of categories)  
+        - **Continuous response:**  
+          - **Categorical predictor**  
+            - **Parametric response:**  
+              - T-test (2 groups)  
+                - T-test for means  
+                - Paired t-test  
+                - Two-sample independent t-test  
+              - ANOVA (3+ groups)  
+                - **Post-hoc**: Tukey HSD  
+              - Linear model  
+            - **Non-parametric response:**  
+              - Wilcoxon (2 groups)  
+              - Kruskal-Wallis (3+ groups)  
+                - **Post-hoc**: Dunn’s test  
+              - PERMANOVA  
+          - **Continuous predictor**  
+            - **Parametric response:**  
+              - Linear model  
+              - Pearson  
+            - **Non-parametric response:**  
+              - Spearman  
+          - **2+ responses/predictors**  
+            - **Parametric response:**  
+              - 2-Way ANOVA  
+              - MANOVA  
+            - **Non-parametric response:**  
+              - PERMANOVA  
+        - **Categorical/binary/count response:**  
+          - Chi-squared  
+          - Fisher’s test  
+          - Z-test for proportions  
+          - Linear model  
+          - Logistic model  
+          - Poisson model  
+    - **Predictive** (i.e. Given today's weather and day of the week, when will tomorrow's Route 25 bus scheduled at 6:12 AM arrive?)  
+      - Linear regression  
+      - Logistic regression  
+      - Poisson regression  
+      - Stepwise Selection Method  
+      - Regularized Regression  
+        - Ridge  
+        - Lasso  
+      - Random Forest  
+      - K-Nearest Neighbours 
+- **Write down the null hypothesis and alternative hypothesis (if applicable)**  
+- **Check assumptions to determine validity of the model**  
+- **Fit/run the model**  
+- **Interpret results for the intended audience**  
+- **Check if the significance is only statistical or also practical (if applicable)**
+
+## Chart design principles
+
+- Sketch **more than one chart** before deciding on one (reach the highest peak, not the nearest one)  
+- Identify **trade-offs** of each chart (what it does well and what it does not)  
+- The **order** of the charts matters; it **sets the story**  
+- **Discriminability**: how many **usable steps** for each encoding  
+- **Expressiveness**: match the channel type to data characteristics: the visual encoding should express **all of, and only,** the information in the dataset attributes.   
+- **Effectiveness**: for a given task, **some channels are better** (i.e., more accurately perceived) than others, so it is important to select the most effective channel for the important attributes available   
+  - An effective channel lets **perception** do the reading   
+  - ![](images/effectiveness.png){fig-alt="Diagram comparing Magnitude Channels for ordered attributes (ranked from most accurate: position on a common scale, position unaligned, length, tilt/angle, area, depth, color luminance, color saturation, curvature, to least accurate: volume) and Identity Channels for categorical attributes (spatial region, color hue, motion, shape)." width="90%"}  
+- **Accuracy**: How **precisely** can a quantitative value be read?   
+- **Pop-ou**t: Highlight with **one channel**  
+- **Separable vs integral:** can I read each attribute **on its own**?   
+- **Grouping**: ways to make marks **belong together** (Enclosure, Connection, Proximity, Similarity)  
+- **Colour choice**:  
+  - **Match** the colour map to the attribute type (Categorical, Sequential, Diverging, Cyclic)  
+  - Make it **colour-blind safe** (most common is red-green deficiency)  
+    - Don't encode by hue alone. Vary luminance too, or change the shape  
+  - Saturated colours on large areas **overwhelm** the map; pale colours on small areas **disappear**  
+- The **title** should state the **chapter’s finding** (above chart)  
+  - If you can't write the sentence, the chart **isn't ready**  
+  - “Construction lost nearly 30% of its jobs by 2011”  
+- The **subtitle** should state **what's measured**, and any part of the finding that **won't fit** (below title)  
+- **Annotation**: A **number or context** in the chart at that **point** you’re making  
+- The **caption** should state the **evidence** (with a number), **context** the chart can't show, and **n** (if items are left out) (below chart)  
+  - The caption **backs** what the chart shows   
+  - “Jobs fell from 7.7 million in April 2006 to 5.4 million in January 2011, as the housing market collapsed. By December 2015 the sector had won back about half of them”  
+- **Clarity**: does everything on the chart **earn** its place?  
+  - **Data-ink**: Spend your ink on the **data**  
+    - **Minimize** ink that shows **no data**  
+    - **Remove** ink that shows the **same data twice**  
+  - **Task fit:** Show only what the **task needs**   
+- **Comparison**: can users **compare** what matters?   
+  - **Common scale:** Compare on one **shared scale**  
+  - **Eyes beat memory**: Show it **side by side**  
+- **Convention**: will your **audience** read it the way you mean it?   
+  - **Sensory vs arbitrary:** Use what people **read without learning**   
+  - **Conventions and culture:** Check what your encodings **mean** to your audience   
+- **Consistency**: does the same thing **look** the same everywhere?   
+  - **Keep views consistent** (Same attribute = same scale, order, format, labels, and colours)  
+  - **One colour, one meaning**: A colour means the same thing in every view   
+- **Ethics**:  
+  - **Framing:** the **words** around a chart (claim only what the chart shows), and the **measure** you pick (i.e. GDP); these choose the **story**  
+  - **Scaling**: where an **axis starts** (A cut axis exaggerates the gap, especially for bar charts), and which **years** you show (The window is a claim; say it)  
+  - **Privacy**: Ensure that any findings or data that are published **cannot** be used to **identify an individual**  
+- **Alt text in one sentence**: **Chart type** of **type of data** where **reason for including the chart** (helps people who **can't see** the viz understand its **meaning and context)**
+  - ![](images/accessibility.png){fig-alt="Example of writing one-sentence alt text across four levels: Level 1 how it's built (bar chart of disability rate in each province, 2022), Level 2 statistics (Nova Scotia highest at 37.9%, Quebec lowest at 21.0%), Level 3 patterns (four Atlantic provinces have the highest rates), and Level 4 beyond the data (aging population pushing rates up). Combined sentence: Bar chart of disability rates by province, 2022, where the four Atlantic provinces are highest, 30.9% to 37.9%, and Quebec is lowest, 21.0%." width="90%"}
+
+## Interactive dashboard design principles
+
+- **Popout effect:** Highlights need **sufficient contrast** (hue, luminance, or saturation) for visual popout. A highlight should be **immediately** distinguishable  
+- **Preservation vs. replacement**: Color change **replaces** existing encoding (destructive); outline, stroke width, and opacity **preserve** the original encoding (preservative)  
+- **Meaningful interaction:** An action whose reaction serves a **specific analytic task** or the **dashboard inspection question**  
+- **Gulf of execution:** how do I **do** what I want?   
+  - Can the user tell that the action **exists** and how to **perform** it?   
+    - What something looks like tells you how to use it or say it explicitly  
+- **Gulf of evaluation:** what **happened**?   
+  - Can the user tell what has **changed** after an action is performed?  
+  - A continuous reaction lets the user **follow** what changed: it **narrows** the gulf of evaluation  
+    - Animated transitions  
+- **Responsiveness**: whether it starts **fast enough** to feel connected   
+- **Analyze trade-offs**:   
+  - Which **task** does it serve?   
+  - Is it worth the **user's time** and the **screen space**?   
+- **Make the default view teach:**  
+  - The linked view is **already filtered**; the selected marks are **full colour,** and the rest are **dimmed**   
+- **Composition**: does the dashboard serve its **goal**?   
+  - **One screen:** no scrolling  
+  - **Complementarity:** every view **adds** something the others don't (only add the **most important** information)  
+  - **Lead with the finding:** The view that **carries** the claim goes **first** and gets the **most space**  
+  - Each view's **title** names its **topic**, because the user explores

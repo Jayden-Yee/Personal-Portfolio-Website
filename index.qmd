@@ -1,0 +1,126 @@
+---
+title: ""
+page-layout: full
+toc: false
+---
+
+```{=html}
+<header class="compact-hero">
+  <span class="hero-eyebrow">Jayden Yee · 3rd-Year Data Science · UBC Vancouver</span>
+  <h1 class="hero-headline">I do data analysis the right way, not the fast way.</h1>
+  <p class="hero-sub">
+    Framing the problem and audience, auditing data quality and limitations before modelling, and building clear, meaningful visualizations over flashy ones.
+  </p>
+</header>
+
+<section id="projects">
+  <div class="sec-label"><span>Featured Case Studies</span><span>2026</span></div>
+
+  <article class="evidence-row">
+    <a class="evidence-media" href="projects/route-25-bus.qmd"><img src="images/bus.jpg" alt="TransLink Route 25 articulated bus at night"></a>
+    <div>
+      <span class="evidence-kicker">01 · R / Quarto / Shinylive</span>
+      <h2 class="evidence-title"><a href="projects/route-25-bus.qmd">Route 25 Bus to UBC Arrival Delay Analysis</a></h2>
+      <p class="evidence-question">What drives arrival delays on the Route 25 bus to UBC, and how reliably can they be estimated?</p>
+      <p class="evidence-finding"><strong>Key finding:</strong> Empirical 95% prediction intervals range from <strong>−3 to +4.2 min</strong> overall, narrowing to <strong>−3 to +0.125 min</strong> in the second semester.</p>
+      <ul class="rigor-list">
+        <li>Primary data collection, study design, and automated initial profiling checks.</li>
+        <li>Non-parametric inference (Wilcoxon rank-sum, Kruskal-Wallis, Spearman) with Bonferroni correction (n = 6) and Random Forest variable importance.</li>
+        <li><strong>Limitation / trade-off:</strong> Chose non-parametric tests and empirical quantile intervals because arrival delays are skewed and non-normal; observational scope limits causal claims.</li>
+      </ul>
+      <div class="action-bar">
+        <a class="btn-primary-c" href="projects/route-25-bus.qmd">Read Case Study →</a>
+        <a class="btn-ghost-c" href="[https://YOUR-USERNAME.github.io/YOUR-ROUTE-25-REPO](https://YOUR-USERNAME.github.io/YOUR-ROUTE-25-REPO)" target="_blank" rel="noopener">Live App ↗</a>
+        <a class="btn-ghost-c" href="[https://github.com/YOUR-USERNAME/YOUR-ROUTE-25-REPO](https://github.com/YOUR-USERNAME/YOUR-ROUTE-25-REPO)" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <details class="stack-drawer">
+        <summary>+ Stack &amp; Libraries (20 packages)</summary>
+        <div class="drawer-body">
+          <strong>Wrangling:</strong> <code>arrow</code>, <code>dplyr</code>, <code>stringr</code>, <code>purrr</code>, <code>hms</code>, <code>naniar</code><br>
+          <strong>Viz &amp; Apps:</strong> <code>ggplot2</code>, <code>GGally</code>, <code>shiny</code>, <code>bslib</code>, <code>hrbrthemes</code>, <code>ggiraph</code>, <code>shinylive</code><br>
+          <strong>Stats &amp; Render:</strong> <code>randomForest</code>, <code>stats</code> (base R), <code>cli</code>, <code>quarto</code>, <code>fansi</code>, <code>knitr</code>, <code>kableExtra</code>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="evidence-row">
+    <a class="evidence-media" href="projects/us-flight-delays.qmd"><img src="images/airline.jpg" alt="American Airlines jet in flight"></a>
+    <div>
+      <span class="evidence-kicker">02 · Python / Altair / Quarto</span>
+      <h2 class="evidence-title"><a href="projects/us-flight-delays.qmd">US Domestic Flight Delay Analysis</a></h2>
+      <p class="evidence-question">How can large operational flight records be structured into a clear visual story without clutter?</p>
+      <p class="evidence-finding"><strong>Key finding:</strong> Separates Spring and Autumn 2025 delay drivers into scannable, business-traveller-focused views without visual overload.</p>
+      <ul class="rigor-list">
+        <li>Structured initial data profiling, cleaning, and wrangling in Pandas across attribute types and cardinality.</li>
+        <li>Interactive, multi-view Altair dashboards designed for readability and real decision-making.</li>
+        <li><strong>Limitation / trade-off:</strong> Prioritizes clean comparative views across Spring and Autumn 2025 records over exhaustive raw-record tables, avoiding overplotting.</li>
+      </ul>
+      <div class="action-bar">
+        <a class="btn-primary-c" href="projects/us-flight-delays.qmd">Read Case Study →</a>
+        <a class="btn-ghost-c" href="[https://YOUR-USERNAME.github.io/YOUR-FLIGHT-REPO](https://YOUR-USERNAME.github.io/YOUR-FLIGHT-REPO)" target="_blank" rel="noopener">Live Story ↗</a>
+        <a class="btn-ghost-c" href="[https://github.com/YOUR-USERNAME/YOUR-FLIGHT-REPO](https://github.com/YOUR-USERNAME/YOUR-FLIGHT-REPO)" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <details class="stack-drawer">
+        <summary>+ Stack &amp; Libraries (3 packages)</summary>
+        <div class="drawer-body">
+          <strong>Tools:</strong> Python, JupyterLab, Positron, Git, GitHub, Quarto<br>
+          <strong>Libraries:</strong> 1. <code>Pandas</code> (Data wrangling) · 2. <code>Altair</code> (Data visualization) · 3. <code>NumPy</code>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
+
+<section id="workflow">
+  <div class="sec-label"><span>How I Work</span><span>Click a Step</span></div>
+  <div class="wf-strip">
+    <button class="wf-pill active" data-wf="wf1">01 Frame</button>
+    <button class="wf-pill" data-wf="wf2">02 Profile &amp; Audit</button>
+    <button class="wf-pill" data-wf="wf3">03 Check Limitations</button>
+    <button class="wf-pill" data-wf="wf4">04 Model &amp; Critique</button>
+    <button class="wf-pill" data-wf="wf5">05 Communicate</button>
+  </div>
+  <div class="wf-detail-box">
+    <div class="wf-note active" id="wf1"><strong>Frame the problem and audience:</strong> Define the decision, target reader (e.g., transit riders vs. business travellers), and testable question before opening a notebook.</div>
+    <div class="wf-note" id="wf2"><strong>Profile and clean data systematically:</strong> Log attribute types and cardinality, then check duplicates, impossible/placeholder values, standardization, and missingness patterns (MCAR/MAR/MNAR) using <code>purrr</code>, <code>naniar</code>, and <code>Pandas</code>.</div>
+    <div class="wf-note" id="wf3"><strong>Evaluate quality, limitations &amp; ethics:</strong> Flag sampling scope, value meaning, and privacy constraints up front so conclusions never overclaim what the data supports.</div>
+    <div class="wf-note" id="wf4"><strong>Model and continuously critique:</strong> Match tests to distributions (e.g., non-parametric Wilcoxon/Kruskal-Wallis over t-tests for skewed data), apply Bonferroni corrections, and cross-check importance with Random Forests.</div>
+    <div class="wf-note" id="wf5"><strong>Communicate clearly:</strong> Build uncluttered <code>ggplot2</code>, <code>ggiraph</code>, <code>Shinylive</code>, and <code>Altair</code> visuals that surface the takeaway and 95% interval first, with code and stack details tucked on demand.</div>
+    <p style="margin-top: 0.85rem; margin-bottom: 0;">
+    <a href="workflow.qmd" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); text-decoration: none;">
+      Read my full 5-stage analysis &amp; visualization checklist →
+    </a>
+</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-label"><span>About</span><span>Vancouver, BC</span></div>
+  <div class="about-cols">
+    <div>
+      <h3>Domains &amp; Goals</h3>
+      <p>I enjoy diving into all domains of data science, including statistical modelling, data visualization, interactive dashboards, automated data pipelines, machine learning, study design, and research. My goal is to use data thoughtfully and responsibly to drive real, meaningful data-driven decisions.</p>
+    </div>
+    <div>
+      <h3>Outside of Data Science</h3>
+      <p>I love connecting with my Cantonese culture through baking and cooking Chinese dishes, playing sports like badminton, spending time with family and friends, and exploring nature. There’s so much in the world still to discover, and I’m someone who enjoys the journey and excitement that comes with it.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const pills = document.querySelectorAll(".wf-pill");
+  const notes = document.querySelectorAll(".wf-note");
+  pills.forEach(p => {
+    p.addEventListener("click", () => {
+      pills.forEach(x => x.classList.remove("active"));
+      notes.forEach(n => n.classList.remove("active"));
+      p.classList.add("active");
+      document.getElementById(p.dataset.wf).classList.add("active");
+    });
+  });
+});
+</script>
+```

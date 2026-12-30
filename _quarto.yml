@@ -1,0 +1,95 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Jayden Yee"
+  description: "Data Science Portfolio — Evidence-First Analysis & Clear Visualization"
+  navbar:
+    pinned: true
+    left:
+      - text: "Projects"
+        href: index.qmd#projects
+      - text: "How I Work"
+        href: index.qmd#workflow
+      - text: "About"
+        href: index.qmd#about
+    right:
+      - icon: github
+        href: https://github.com/your-username
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://linkedin.com/in/your-username
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:your.email@example.com
+        aria-label: Email
+  page-footer:
+    border: true
+    left: "Jayden Yee · UBC Data Science · Vancouver, BC"
+    right: "Built with Quarto"
+
+format:
+  html:
+    theme:
+      light: [cosmo, light.scss]
+      dark: [cyborg, dark.scss]
+    toc: false
+    smooth-scroll: true
+    page-layout: full
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    include-after-body:
+      text: |
+        <script>
+          document.addEventListener("DOMContentLoaded", () => {
+            const navLinks = Array.from(document.querySelectorAll(".navbar .nav-link[href]"));
+
+            // Find section links on the current page (e.g., #projects, #workflow, #about)
+            const sectionLinks = navLinks
+              .map(link => {
+                const href = link.getAttribute("href");
+                const hashIndex = href.indexOf("#");
+                if (hashIndex === -1) return null;
+                const id = href.slice(hashIndex + 1);
+                const section = document.getElementById(id);
+                return section ? { link, section } : null;
+              })
+              .filter(Boolean);
+
+            // If we're on a page with matching sections (like index.qmd), track scroll position
+            if (sectionLinks.length > 0) {
+              const setActive = (activeLink) => {
+                navLinks.forEach(l => l.classList.remove("active"));
+                if (activeLink) activeLink.classList.add("active");
+              };
+
+              const observer = new IntersectionObserver(
+                (entries) => {
+                  const visible = entries
+                    .filter(e => e.isIntersecting)
+                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+                  if (visible.length > 0) {
+                    const match = sectionLinks.find(item => item.section === visible[0].target);
+                    if (match) setActive(match.link);
+                  }
+                },
+                {
+                  rootMargin: "-25% 0px -60% 0px",
+                  threshold: 0
+                }
+              );
+
+              sectionLinks.forEach(item => observer.observe(item.section));
+
+              // Also update immediately on click
+              sectionLinks.forEach(({ link }) => {
+                link.addEventListener("click", () => setActive(link));
+              });
+            }
+          });
+        </script>
