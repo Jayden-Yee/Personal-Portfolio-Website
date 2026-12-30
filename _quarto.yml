@@ -8,25 +8,22 @@ website:
   navbar:
     pinned: true
     left:
+      - text: "About Me"
+        href: index.qmd#about
       - text: "Projects"
         href: index.qmd#projects
       - text: "How I Work"
         href: index.qmd#workflow
-      - text: "About"
-        href: index.qmd#about
     right:
       - icon: github
-        href: https://github.com/your-username
+        href: https://github.com/Jayden-Yee
         aria-label: GitHub
       - icon: linkedin
-        href: https://linkedin.com/in/your-username
+        href: https://www.linkedin.com/in/jayden-yee/
         aria-label: LinkedIn
-      - icon: envelope
-        href: mailto:your.email@example.com
-        aria-label: Email
   page-footer:
     border: true
-    left: "Jayden Yee · UBC Data Science · Vancouver, BC"
+    left: "Jayden Yee · UBC Data Science · Personal Portfolio"
     right: "Built with Quarto"
 
 format:

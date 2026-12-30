@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5bcdc0194cf4306efe3da8ae8900238e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-aaaec6196dae5452737cb1ee74eafd1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-5bcdc0194cf4306efe3da8ae8900238e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-986bd140660128e1d9f74de97b256c53.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5545635e51caa5719b158293e56ecfaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-986bd140660128e1d9f74de97b256c53.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -928,6 +928,55 @@ Libraries (3)
 </div>
   </div>
 </footer>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = Array.from(document.querySelectorAll(".navbar .nav-link[href]"));
+
+    // Find section links on the current page (e.g., #projects, #workflow, #about)
+    const sectionLinks = navLinks
+      .map(link => {
+        const href = link.getAttribute("href");
+        const hashIndex = href.indexOf("#");
+        if (hashIndex === -1) return null;
+        const id = href.slice(hashIndex + 1);
+        const section = document.getElementById(id);
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
+    // If we're on a page with matching sections (like index.qmd), track scroll position
+    if (sectionLinks.length > 0) {
+      const setActive = (activeLink) => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        if (activeLink) activeLink.classList.add("active");
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const match = sectionLinks.find(item => item.section === visible[0].target);
+            if (match) setActive(match.link);
+          }
+        },
+        {
+          rootMargin: "-25% 0px -60% 0px",
+          threshold: 0
+        }
+      );
+
+      sectionLinks.forEach(item => observer.observe(item.section));
+
+      // Also update immediately on click
+      sectionLinks.forEach(({ link }) => {
+        link.addEventListener("click", () => setActive(link));
+      });
+    }
+  });
+</script>
 
 
 

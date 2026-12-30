@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-57ab41223f3dcb1b09b8779c52f342ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-080e049469a457de29f9f4bd9d8a8fb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-57ab41223f3dcb1b09b8779c52f342ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-75745b0b10eab9f60f1bb3dadf75cef3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cfeae7d7db5da2944c8d9bbf4bf170f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-75745b0b10eab9f60f1bb3dadf75cef3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -354,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
   @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
 
   h2 {
-    color: #1F6FA5;
+    color: var(--accent);
     border-bottom: none;
     font-size: 1.25rem;
     margin-bottom: 0;
@@ -1373,6 +1373,55 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = Array.from(document.querySelectorAll(".navbar .nav-link[href]"));
+
+    // Find section links on the current page (e.g., #projects, #workflow, #about)
+    const sectionLinks = navLinks
+      .map(link => {
+        const href = link.getAttribute("href");
+        const hashIndex = href.indexOf("#");
+        if (hashIndex === -1) return null;
+        const id = href.slice(hashIndex + 1);
+        const section = document.getElementById(id);
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
+    // If we're on a page with matching sections (like index.qmd), track scroll position
+    if (sectionLinks.length > 0) {
+      const setActive = (activeLink) => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        if (activeLink) activeLink.classList.add("active");
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const match = sectionLinks.find(item => item.section === visible[0].target);
+            if (match) setActive(match.link);
+          }
+        },
+        {
+          rootMargin: "-25% 0px -60% 0px",
+          threshold: 0
+        }
+      );
+
+      sectionLinks.forEach(item => observer.observe(item.section));
+
+      // Also update immediately on click
+      sectionLinks.forEach(({ link }) => {
+        link.addEventListener("click", () => setActive(link));
+      });
+    }
+  });
+</script>
 
 
 

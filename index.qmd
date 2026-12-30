@@ -5,16 +5,21 @@ toc: false
 ---
 
 ```{=html}
-<header class="compact-hero">
-  <span class="hero-eyebrow">Jayden Yee · 3rd-Year Data Science · UBC Vancouver</span>
-  <h1 class="hero-headline">I do data analysis the right way, not the fast way.</h1>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<header id="about" class="compact-hero">
+  <span class="hero-eyebrow">Jayden Yee · 3rd-Year UBC Data Science Major · Personal Portfolio</span>
+  <h1 class="hero-headline">I do data analysis the right way, not the rushed way.</h1>
   <p class="hero-sub">
-    Framing the problem and audience, auditing data quality and limitations before modelling, and building clear, meaningful visualizations over flashy ones.
+    I follow the full data science workflow from the ground up, value clear, meaningful visualizations and dashboards that inform rather than mislead, and continuously critique model results to ensure they are accurate and reliable. <br><br>
+    
+    I enjoy diving into all domains of data science, including statistical modelling, data visualization, interactive dashboards, automated data pipelines, machine learning, study design, and research. <br><br>
+    
+    <strong>My goal is to use data thoughtfully and responsibly to drive real, meaningful data-driven decisions.</strong>
   </p>
 </header>
 
 <section id="projects">
-  <div class="sec-label"><span>Featured Case Studies</span><span>2026</span></div>
+  <div class="sec-label"><span>Projects</span><span>2026</span></div>
 
   <article class="evidence-row">
     <a class="evidence-media" href="projects/route-25-bus.qmd"><img src="images/bus.jpg" alt="TransLink Route 25 articulated bus at night"></a>
@@ -73,7 +78,7 @@ toc: false
 </section>
 
 <section id="workflow">
-  <div class="sec-label"><span>How I Work</span><span>Click a Step</span></div>
+  <div class="sec-label"><span>How I Work</span></div>
   <div class="wf-strip">
     <button class="wf-pill active" data-wf="wf1">01 Frame</button>
     <button class="wf-pill" data-wf="wf2">02 Profile &amp; Audit</button>
@@ -95,12 +100,12 @@ toc: false
   </div>
 </section>
 
-<section id="about">
-  <div class="sec-label"><span>About</span><span>Vancouver, BC</span></div>
+<section id="additional-info">
+  <div class="sec-label"><span>More About Me</span></div>
   <div class="about-cols">
     <div>
-      <h3>Domains &amp; Goals</h3>
-      <p>I enjoy diving into all domains of data science, including statistical modelling, data visualization, interactive dashboards, automated data pipelines, machine learning, study design, and research. My goal is to use data thoughtfully and responsibly to drive real, meaningful data-driven decisions.</p>
+      <h3>Why I Chose Data Science</h3>
+      <p>Data is everywhere. Some has been collected, but much of it remains unrecorded. With the endless possibilities of data, there are still undiscovered ways that it can shape the world around us. That's why I chose data science, to uncover the hidden insights that can make a positive difference in the world.</p>
     </div>
     <div>
       <h3>Outside of Data Science</h3>
@@ -121,6 +126,36 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById(p.dataset.wf).classList.add("active");
     });
   });
+
+  // Scrollytelling progress bar
+  const progressBar = document.getElementById("scroll-progress");
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // Scrollytelling section reveals
+  const revealTargets = document.querySelectorAll(".evidence-row, #workflow, #additional-info");
+  if (revealTargets.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealTargets.forEach(el => el.classList.add("reveal"));
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 });
 </script>
 ```

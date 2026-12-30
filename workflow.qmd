@@ -10,7 +10,7 @@ toc-depth: 2
   @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
 
   h2 {
-    color: #1F6FA5;
+    color: var(--accent);
     border-bottom: none;
     font-size: 1.25rem;
     margin-bottom: 0;
