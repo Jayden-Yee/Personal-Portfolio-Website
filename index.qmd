@@ -22,55 +22,65 @@ toc: false
   <div class="sec-label"><span>Projects</span><span>2026</span></div>
 
   <article class="evidence-row">
-    <a class="evidence-media" href="projects/route-25-bus.qmd"><img src="images/bus.jpg" alt="TransLink Route 25 articulated bus at night"></a>
+    <a class="evidence-media" href="https://jayden-yee.github.io/Bus-Research-Project-25/" target="_blank" rel="noopener">
+      <img src="images/bus-analysis.png" alt="Route 25 Bus Wilcoxon rank-sum test output comparing trainee and non-trainee drivers">
+      <span class="media-overlay">Read Full Report ↗</span>
+    </a>
     <div>
-      <span class="evidence-kicker">01 · R / Quarto / Shinylive</span>
-      <h2 class="evidence-title"><a href="projects/route-25-bus.qmd">Route 25 Bus to UBC Arrival Delay Analysis</a></h2>
-      <p class="evidence-question">What drives arrival delays on the Route 25 bus to UBC, and how reliably can they be estimated?</p>
-      <p class="evidence-finding"><strong>Key finding:</strong> Empirical 95% prediction intervals range from <strong>−3 to +4.2 min</strong> overall, narrowing to <strong>−3 to +0.125 min</strong> in the second semester.</p>
+      <span class="evidence-kicker">01 · <strong>Tools:</strong> R / Quarto<br><strong>Skills:</strong> Statistical Inference / Study Design / End-to-End Workflow</span>
+      <h2 class="evidence-title"><a href="projects/route-25-bus.qmd">Morning Rise: Route 25 Bus Arrival Delay Analysis</a></h2>
+      <p class="evidence-question">Evaluate how operational and environmental factors affect the arrival time of the scheduled 6:12 AM Route 25 bus at the nearest stop to my house to better predict when to leave my home.</p>
+      <p class="evidence-finding"><strong>Key finding:</strong> Trainee drivers and semester were statistically significant while weather, timeliness of the previous bus, number of people, and day of the week were not. Based on the most recent second semester schedule, approximately 95% of all future buses are expected to arrive between 6:09 AM and 6:12 AM.</p>
       <ul class="rigor-list">
-        <li>Primary data collection, study design, and automated initial profiling checks.</li>
-        <li>Non-parametric inference (Wilcoxon rank-sum, Kruskal-Wallis, Spearman) with Bonferroni correction (n = 6) and Random Forest variable importance.</li>
-        <li><strong>Limitation / trade-off:</strong> Chose non-parametric tests and empirical quantile intervals because arrival delays are skewed and non-normal; observational scope limits causal claims.</li>
+        <li>Collected primary observational data, automated initial data profiling, thoroughly executed an end-to-end data science workflow, and wrote a full research report.</li>
+        <li>Conducted non-parametric inference (Wilcoxon rank-sum, Kruskal-Wallis, Spearman) with Bonferroni correction (n = 6) and Random Forest model cross-check.</li>
+        <li>Constructed a 95% prediction interval using observed arrival delay data.</li>
+        <li><strong>Limitations:</strong> Manual data collection introduces human error and sample size is small (n = 73).</li>
       </ul>
       <div class="action-bar">
-        <a class="btn-primary-c" href="projects/route-25-bus.qmd">Read Case Study →</a>
-        <a class="btn-ghost-c" href="https://jayden-yee.github.io/Bus-Research-Project-25/" target="_blank" rel="noopener">Live App ↗</a>
+        <a class="btn-primary-c" href="https://jayden-yee.github.io/Bus-Research-Project-25/" target="_blank" rel="noopener">Full Report ↗</a>
         <a class="btn-ghost-c" href="https://github.com/Jayden-Yee/Bus-Research-Project-25" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <details class="stack-drawer">
-        <summary>+ Stack &amp; Libraries (20 packages)</summary>
+        <summary>+ Skills, Stack &amp; Libraries (20 packages)</summary>
         <div class="drawer-body">
-          <strong>Wrangling:</strong> <code>arrow</code>, <code>dplyr</code>, <code>stringr</code>, <code>purrr</code>, <code>hms</code>, <code>naniar</code><br>
-          <strong>Viz &amp; Apps:</strong> <code>ggplot2</code>, <code>GGally</code>, <code>shiny</code>, <code>bslib</code>, <code>hrbrthemes</code>, <code>ggiraph</code>, <code>shinylive</code><br>
-          <strong>Stats &amp; Render:</strong> <code>randomForest</code>, <code>stats</code> (base R), <code>cli</code>, <code>quarto</code>, <code>fansi</code>, <code>knitr</code>, <code>kableExtra</code>
+          <strong>Core Skills:</strong> Study Design · Automated Data Profiling · Non-Parametric Inference (Wilcoxon, Kruskal-Wallis, Spearman) · Bonferroni Correction · Random Forest · 95% Prediction Intervals · Interactive Dashboards<br><br>
+          <strong>Languages &amp; Tools:</strong> R · Quarto · Git · GitHub · RStudio · Positron<br><br>
+          <strong>Libraries:</strong><br>
+          <strong>Wrangling &amp; Profiling:</strong> <code>arrow</code> (fast CSV I/O), <code>dplyr</code> (wrangling &amp; summaries), <code>stringr</code> (text cleaning), <code>purrr</code> (automated profiling checks), <code>hms</code> (time parsing), <code>naniar</code> (missingness diagnostics)<br>
+          <strong>Visualization &amp; Apps:</strong> <code>ggplot2</code> (charts), <code>GGally</code> (pairs plots), <code>hrbrthemes</code> (typography themes), <code>ggiraph</code> (interactive tooltips), <code>shiny</code> &amp; <code>bslib</code> (interactive profiling app), <code>shinylive</code> (browser-side Shiny)<br>
+          <strong>Statistics &amp; Reporting:</strong> <code>stats</code> (hypothesis tests, <code>p.adjust</code>, empirical quantiles), <code>randomForest</code> (variable importance), <code>cli</code> &amp; <code>fansi</code> (diagnostic formatting), <code>quarto</code>, <code>knitr</code> &amp; <code>kableExtra</code> (report &amp; HTML tables)
         </div>
       </details>
     </div>
   </article>
 
   <article class="evidence-row">
-    <a class="evidence-media" href="projects/us-flight-delays.qmd"><img src="images/airline.jpg" alt="American Airlines jet in flight"></a>
+    <a class="evidence-media" href="https://jayden-yee.github.io/US-Domestic-Flight-Delay-Analysis/" target="_blank" rel="noopener">
+      <img src="images/airline-dashboard.jpg" alt="Interactive US domestic flight delay dashboard showing flight routes and mean delay by origin airport">
+      <span class="media-overlay">Open Visualization Story Website ↗</span>
+    </a>
     <div>
-      <span class="evidence-kicker">02 · Python / Altair / Quarto</span>
-      <h2 class="evidence-title"><a href="projects/us-flight-delays.qmd">US Domestic Flight Delay Analysis</a></h2>
-      <p class="evidence-question">How can large operational flight records be structured into a clear visual story without clutter?</p>
-      <p class="evidence-finding"><strong>Key finding:</strong> Separates Spring and Autumn 2025 delay drivers into scannable, business-traveller-focused views without visual overload.</p>
+      <span class="evidence-kicker">02 · <strong>Tools:</strong> Python / Altair / Pandas<br><strong>Skills:</strong> Visualization / Dashboard / Storytelling</span>
+      <h2 class="evidence-title"><a href="projects/us-flight-delays.qmd">Grounded: US Domestic Flight Delay Analysis</a></h2>
+      <p class="evidence-question">Determine what are the driving factors affecting US domestic flight delays during the shoulder seasons (Spring and Autumn) to help frequent travellers anticipate unexpected disruptions.</p>
+      <p class="evidence-finding"><strong>Key finding:</strong> Autumn flights, short to medium distance flights (<1,400 miles), and low-cost flights are associated with more frequent and longer US domestic flight delays during the shoulder seasons, with carrier-related and late-aircraft delays accounting for the largest share.</p>
       <ul class="rigor-list">
-        <li>Structured initial data profiling, cleaning, and wrangling in Pandas across attribute types and cardinality.</li>
-        <li>Interactive, multi-view Altair dashboards designed for readability and real decision-making.</li>
-        <li><strong>Limitation / trade-off:</strong> Prioritizes clean comparative views across Spring and Autumn 2025 records over exhaustive raw-record tables, avoiding overplotting.</li>
+        <li>Structured the analysis around four analytical lenses: temporal patterns, routes and airlines, distance and duration, and delay causes, creating a cohesive narrative that connects them back to the central question.</li>
+        <li>Designed visualizations that adhered to research-backed design principles and communicated findings in a clear, honest manner.</li>
+        <li>Developed interactive, multi-view dashboards enabling travellers to filter and highlight key attributes and explore relationships across time, distance, routes, airlines, and delay causes.</li>
+        <li><strong>Limitation:</strong> Limited generalizability to other years outside of 2025, as the dataset only contains data from this year.</li>
       </ul>
       <div class="action-bar">
-        <a class="btn-primary-c" href="projects/us-flight-delays.qmd">Read Case Study →</a>
-        <a class="btn-ghost-c" href="https://jayden-yee.github.io/US-Domestic-Flight-Delay-Analysis/" target="_blank" rel="noopener">Live Story ↗</a>
+        <a class="btn-primary-c" href="https://jayden-yee.github.io/US-Domestic-Flight-Delay-Analysis/" target="_blank" rel="noopener">Viz Story ↗</a>
         <a class="btn-ghost-c" href="https://github.com/Jayden-Yee/US-Domestic-Flight-Delay-Analysis" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <details class="stack-drawer">
-        <summary>+ Stack &amp; Libraries (3 packages)</summary>
+        <summary>+ Skills, Stack &amp; Libraries (3 packages)</summary>
         <div class="drawer-body">
-          <strong>Tools:</strong> Python, JupyterLab, Positron, Git, GitHub, Quarto<br>
-          <strong>Libraries:</strong> 1. <code>Pandas</code> (Data wrangling) · 2. <code>Altair</code> (Data visualization) · 3. <code>NumPy</code>
+          <strong>Core Skills:</strong> Data Storytelling · Data Visualization · Interactive Dashboards · Data Profiling &amp; Cleaning · Exploratory Data Analysis<br><br>
+          <strong>Languages &amp; Tools:</strong> Python · JupyterLab · Positron · Git · GitHub · Quarto<br><br>
+          <strong>Libraries:</strong> <code>Pandas</code> (wrangling &amp; cleaning), <code>Altair</code> (interactive visualizations), <code>NumPy</code> (numerical ops)
         </div>
       </details>
     </div>
@@ -91,12 +101,12 @@ toc: false
   </div>
   <div class="wf-detail-box">
     <div class="wf-note active" id="wf1"><strong>Problem framing &amp; context:</strong> Ask the who, what, when, where, why, and how of data collection, define the specific audience, and clarify the goal before exploring the dataset—<em>so I know what’s possible and which questions actually matter.</em></div>
-    <div class="wf-note" id="wf2"><strong>Initial data profiling:</strong> Log row/column counts, unique keys, attribute types, semantics, cardinality, and distributions —<em>so I can better understand the attributes and data within the dataset </em></div>
-    <div class="wf-note" id="wf3"><strong>Data quality &amp; cleaning:</strong> Check missingness mechanisms and quality issues while performing a thorough cleaning of the dataset for analysis—<em>so every finding rests on a solid foundation</em></div>
-    <div class="wf-note" id="wf4"><strong>Exploratory data analysis (EDA):</strong> Sketch preliminary questions with clear actions on targets, combine numbers and charts, and spot patterns or anomalies—<em>so I only model relationships that are actually meaningful.</em></div>
+    <div class="wf-note" id="wf2"><strong>Initial data profiling:</strong> Log row/column counts, unique keys, attribute types, semantics, cardinality, and distributions—<em>so I can better understand the attributes and data within the dataset </em></div>
+    <div class="wf-note" id="wf3"><strong>Data quality &amp; cleaning:</strong> Check missingness mechanisms, distribution imbalance, and data collection biases, while resolving incorrect data types, duplicates, placeholders, inconsistent formatting, misleading names, and impossible values—<em>so downstream analyses run smoothly and every finding rests on a solid foundation</em></div>
+    <div class="wf-note" id="wf4"><strong>Exploratory data analysis (EDA):</strong> Sketch preliminary questions with clear actions on targets and combine numbers and charts to spot patterns or anomalies—<em>so I can uncover questions of interest and only model relationships that are actually meaningful.</em></div>
     <div class="wf-note" id="wf5"><strong>Limitations &amp; ethics:</strong> Flag gaps in concept, coverage, resolution, and meaning, plus privacy and ethical constraints, then refine the research questions—<em>so conclusions never overclaim what the data can truly support.</em></div>
-    <div class="wf-note" id="wf6"><strong>Statistical modelling:</strong> Compare and select between models for the question, check assumptions, apply correction methods, and validate results with cross-checks—<em>so findings stay valid and reliable.</em></div>
-    <div class="wf-note" id="wf7"><strong>Communicate findings:</strong> Build clear, honest visualizations that lead with the finding and adhere to best design principles, conveying potential data-driven solutions and the trade-offs that come with it—<em>so readers can trust the takeaway and act on them.</em></div>
+    <div class="wf-note" id="wf6"><strong>Statistical modelling:</strong> Compare and select between models for the question, check assumptions, apply correction methods, and validate results with cross-checks—<em>so real effects are separated from noise and findings stay valid and reliable.</em></div>
+    <div class="wf-note" id="wf7"><strong>Communicate findings:</strong> Build clear, honest visualizations that lead with the finding and adhere to best design principles, conveying potential data-driven solutions and the trade-offs that come with it—<em>so readers can understand, trust, and act on the takeaway.</em></div>
   </div>
   <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
     <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
@@ -145,20 +155,17 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  // Scrollytelling section reveals
-  const revealTargets = document.querySelectorAll(".evidence-row, #workflow, #additional-info");
+  // Scrollytelling section reveals (works scrolling both down and up)
+  const revealTargets = document.querySelectorAll("#about, .evidence-row, #workflow, #additional-info");
   if (revealTargets.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealTargets.forEach(el => el.classList.add("reveal"));
     const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
+      (entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "-20px 0px -20px 0px" }
     );
     revealTargets.forEach(el => revealObserver.observe(el));
   }

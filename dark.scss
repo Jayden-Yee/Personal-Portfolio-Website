@@ -129,19 +129,53 @@ body {
 }
 
 .evidence-media {
+  position: relative;
   display: block;
   overflow: hidden;
+  padding: 0.5rem;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.evidence-media:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(45, 212, 191, 0.16);
+  transform: translateY(-2px);
 }
 
 .evidence-media img {
   width: 100%;
-  height: 255px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #FFFFFF;
   display: block;
+  border-radius: 6px;
   transition: transform 0.35s ease;
+}
+
+.evidence-media .media-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.58);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.evidence-media:hover .media-overlay,
+.evidence-media:focus-visible .media-overlay {
+  opacity: 1;
 }
 
 .evidence-row:hover .evidence-media img {
@@ -445,7 +479,7 @@ details.stack-drawer .drawer-body {
 }
 
 .quarto-color-scheme-toggle .bi,
-.quarto-color-scheme-toggle > .bi::before,
+.quarto-color-scheme-toggle>.bi::before,
 .quarto-color-scheme-toggle:not(.alternate) .bi {
   display: none !important;
 }
@@ -488,8 +522,8 @@ details.stack-drawer .drawer-body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
