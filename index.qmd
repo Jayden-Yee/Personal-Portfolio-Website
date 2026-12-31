@@ -19,7 +19,7 @@ toc: false
 </header>
 
 <section id="projects">
-  <div class="sec-label"><span>Projects</span><span>2026</span></div>
+  <div class="sec-label"><span>Projects</span></div>
 
   <article class="evidence-row">
     <a class="evidence-media" href="https://jayden-yee.github.io/Bus-Research-Project-25/" target="_blank" rel="noopener">
@@ -49,7 +49,7 @@ toc: false
           <strong>Libraries:</strong><br>
           <strong>Wrangling &amp; Profiling:</strong> <code>arrow</code> (fast CSV I/O), <code>dplyr</code> (wrangling &amp; summaries), <code>stringr</code> (text cleaning), <code>purrr</code> (automated profiling checks), <code>hms</code> (time parsing), <code>naniar</code> (missingness diagnostics)<br>
           <strong>Visualization &amp; Apps:</strong> <code>ggplot2</code> (charts), <code>GGally</code> (pairs plots), <code>hrbrthemes</code> (typography themes), <code>ggiraph</code> (interactive tooltips), <code>shiny</code> &amp; <code>bslib</code> (interactive profiling app), <code>shinylive</code> (browser-side Shiny)<br>
-          <strong>Statistics &amp; Reporting:</strong> <code>stats</code> (hypothesis tests, <code>p.adjust</code>, empirical quantiles), <code>randomForest</code> (variable importance), <code>cli</code> &amp; <code>fansi</code> (diagnostic formatting), <code>quarto</code>, <code>knitr</code> &amp; <code>kableExtra</code> (report &amp; HTML tables)
+          <strong>Statistics &amp; Reporting:</strong> <code>stats</code> (hypothesis tests, p.adjust, empirical quantiles), <code>randomForest</code> (variable importance), <code>cli</code> &amp; <code>fansi</code> (diagnostic formatting), <code>quarto</code>, <code>knitr</code> &amp; <code>kableExtra</code> (report &amp; HTML tables)
         </div>
       </details>
     </div>
@@ -63,13 +63,13 @@ toc: false
     <div>
       <span class="evidence-kicker">02 · <strong>Tools:</strong> Python / Altair / Pandas<br><strong>Skills:</strong> Visualization / Dashboard / Storytelling</span>
       <h2 class="evidence-title"><a href="projects/us-flight-delays.qmd">Grounded: US Domestic Flight Delay Analysis</a></h2>
-      <p class="evidence-question">Determine what are the driving factors affecting US domestic flight delays during the shoulder seasons (Spring and Autumn) to help frequent travellers anticipate unexpected disruptions.</p>
+      <p class="evidence-question">Determine the driving factors affecting US domestic flight delays during the shoulder seasons (Spring and Autumn) to help frequent travellers anticipate unexpected disruptions.</p>
       <p class="evidence-finding"><strong>Key finding:</strong> Autumn flights, short to medium distance flights (<1,400 miles), and low-cost flights are associated with more frequent and longer US domestic flight delays during the shoulder seasons, with carrier-related and late-aircraft delays accounting for the largest share.</p>
       <ul class="rigor-list">
-        <li>Structured the analysis around four analytical lenses: temporal patterns, routes and airlines, distance and duration, and delay causes, creating a cohesive narrative that connects them back to the central question.</li>
-        <li>Designed visualizations that adhered to research-backed design principles and communicated findings in a clear, honest manner.</li>
+        <li>Structured the analysis around four analytical lenses: temporal patterns, routes and airlines, distance and duration, and delay causes, creating a cohesive narrative that connects back to the central question.</li>
+        <li>Designed visualizations adhering to research-backed design principles, such as scale honesty and clarity, to clearly communicate findings.</li>
         <li>Developed interactive, multi-view dashboards enabling travellers to filter and highlight key attributes and explore relationships across time, distance, routes, airlines, and delay causes.</li>
-        <li><strong>Limitation:</strong> Limited generalizability to other years outside of 2025, as the dataset only contains data from this year.</li>
+        <li><strong>Limitation:</strong> Limited generalizability to other years outside of 2025, as the dataset only contains data from that year.</li>
       </ul>
       <div class="action-bar">
         <a class="btn-primary-c" href="https://jayden-yee.github.io/US-Domestic-Flight-Delay-Analysis/" target="_blank" rel="noopener">Viz Story ↗</a>
@@ -121,11 +121,11 @@ toc: false
   <div class="about-cols">
     <div>
       <h3>Why I Chose Data Science</h3>
-      <p>Data is everywhere. Some has been collected, but much of it remains unrecorded. With the endless possibilities of data, there are still undiscovered ways that it can shape the world around us. That's why I chose data science, to uncover the hidden insights that can make a positive difference in the world.</p>
+      <p>Data is everywhere. Some have been collected, but much of it remains unrecorded. With the endless possibilities of data, there are still undiscovered ways that it can shape the world around us. That's why I chose data science: to uncover the hidden insights that can make a positive difference in the world.</p>
     </div>
     <div>
       <h3>Outside of Data Science</h3>
-      <p>I love connecting with my Cantonese culture through baking and cooking Chinese dishes, playing sports like badminton, spending time with family and friends, and exploring nature. There’s so much in the world still to discover, and I’m someone who enjoys the journey and excitement that comes with it.</p>
+      <p>I love connecting with my Cantonese culture like through baking and cooking Chinese dishes, playing sports like badminton, spending time with family and friends, and exploring nature. There’s so much in the world still to discover, and I’m someone who enjoys the journey and excitement that comes with it.</p>
     </div>
   </div>
 </section>
