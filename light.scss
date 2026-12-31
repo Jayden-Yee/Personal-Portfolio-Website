@@ -276,12 +276,18 @@ details.stack-drawer .drawer-body {
 
 .wf-strip {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 0.5rem;
   margin-bottom: 0.85rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
+  .wf-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
   .wf-strip {
     grid-template-columns: repeat(2, 1fr);
   }

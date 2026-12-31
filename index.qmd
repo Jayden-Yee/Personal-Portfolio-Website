@@ -35,8 +35,8 @@ toc: false
       </ul>
       <div class="action-bar">
         <a class="btn-primary-c" href="projects/route-25-bus.qmd">Read Case Study →</a>
-        <a class="btn-ghost-c" href="[https://YOUR-USERNAME.github.io/YOUR-ROUTE-25-REPO](https://YOUR-USERNAME.github.io/YOUR-ROUTE-25-REPO)" target="_blank" rel="noopener">Live App ↗</a>
-        <a class="btn-ghost-c" href="[https://github.com/YOUR-USERNAME/YOUR-ROUTE-25-REPO](https://github.com/YOUR-USERNAME/YOUR-ROUTE-25-REPO)" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn-ghost-c" href="https://jayden-yee.github.io/Bus-Research-Project-25/" target="_blank" rel="noopener">Live App ↗</a>
+        <a class="btn-ghost-c" href="https://github.com/Jayden-Yee/Bus-Research-Project-25" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <details class="stack-drawer">
         <summary>+ Stack &amp; Libraries (20 packages)</summary>
@@ -63,8 +63,8 @@ toc: false
       </ul>
       <div class="action-bar">
         <a class="btn-primary-c" href="projects/us-flight-delays.qmd">Read Case Study →</a>
-        <a class="btn-ghost-c" href="[https://YOUR-USERNAME.github.io/YOUR-FLIGHT-REPO](https://YOUR-USERNAME.github.io/YOUR-FLIGHT-REPO)" target="_blank" rel="noopener">Live Story ↗</a>
-        <a class="btn-ghost-c" href="[https://github.com/YOUR-USERNAME/YOUR-FLIGHT-REPO](https://github.com/YOUR-USERNAME/YOUR-FLIGHT-REPO)" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn-ghost-c" href="https://jayden-yee.github.io/US-Domestic-Flight-Delay-Analysis/" target="_blank" rel="noopener">Live Story ↗</a>
+        <a class="btn-ghost-c" href="https://github.com/Jayden-Yee/US-Domestic-Flight-Delay-Analysis" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <details class="stack-drawer">
         <summary>+ Stack &amp; Libraries (3 packages)</summary>
@@ -79,24 +79,30 @@ toc: false
 
 <section id="workflow">
   <div class="sec-label"><span>How I Work</span></div>
+  <p style="font-size: 0.94rem; color: var(--text-secondary); margin: -0.75rem 0 1.1rem 0;">This is the data science workflow I follow on every project to ensure thorough, reliable analysis.</p>
   <div class="wf-strip">
     <button class="wf-pill active" data-wf="wf1">01 Frame</button>
-    <button class="wf-pill" data-wf="wf2">02 Profile &amp; Audit</button>
-    <button class="wf-pill" data-wf="wf3">03 Check Limitations</button>
-    <button class="wf-pill" data-wf="wf4">04 Model &amp; Critique</button>
-    <button class="wf-pill" data-wf="wf5">05 Communicate</button>
+    <button class="wf-pill" data-wf="wf2">02 Profile</button>
+    <button class="wf-pill" data-wf="wf3">03 Quality</button>
+    <button class="wf-pill" data-wf="wf4">04 EDA</button>
+    <button class="wf-pill" data-wf="wf5">05 Limitations</button>
+    <button class="wf-pill" data-wf="wf6">06 Model</button>
+    <button class="wf-pill" data-wf="wf7">07 Communicate</button>
   </div>
   <div class="wf-detail-box">
-    <div class="wf-note active" id="wf1"><strong>Frame the problem and audience:</strong> Define the decision, target reader (e.g., transit riders vs. business travellers), and testable question before opening a notebook.</div>
-    <div class="wf-note" id="wf2"><strong>Profile and clean data systematically:</strong> Log attribute types and cardinality, then check duplicates, impossible/placeholder values, standardization, and missingness patterns (MCAR/MAR/MNAR) using <code>purrr</code>, <code>naniar</code>, and <code>Pandas</code>.</div>
-    <div class="wf-note" id="wf3"><strong>Evaluate quality, limitations &amp; ethics:</strong> Flag sampling scope, value meaning, and privacy constraints up front so conclusions never overclaim what the data supports.</div>
-    <div class="wf-note" id="wf4"><strong>Model and continuously critique:</strong> Match tests to distributions (e.g., non-parametric Wilcoxon/Kruskal-Wallis over t-tests for skewed data), apply Bonferroni corrections, and cross-check importance with Random Forests.</div>
-    <div class="wf-note" id="wf5"><strong>Communicate clearly:</strong> Build uncluttered <code>ggplot2</code>, <code>ggiraph</code>, <code>Shinylive</code>, and <code>Altair</code> visuals that surface the takeaway and 95% interval first, with code and stack details tucked on demand.</div>
-    <p style="margin-top: 0.85rem; margin-bottom: 0;">
-    <a href="workflow.qmd" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); text-decoration: none;">
-      Read my full 5-stage analysis &amp; visualization checklist →
-    </a>
-</p>
+    <div class="wf-note active" id="wf1"><strong>Problem framing &amp; context:</strong> Ask the who, what, when, where, why, and how of data collection, define the specific audience, and clarify the goal before exploring the dataset—<em>so I know what’s possible and which questions actually matter.</em></div>
+    <div class="wf-note" id="wf2"><strong>Initial data profiling:</strong> Log row/column counts, unique keys, attribute types, semantics, cardinality, and distributions —<em>so I can better understand the attributes and data within the dataset </em></div>
+    <div class="wf-note" id="wf3"><strong>Data quality &amp; cleaning:</strong> Check missingness mechanisms and quality issues while performing a thorough cleaning of the dataset for analysis—<em>so every finding rests on a solid foundation</em></div>
+    <div class="wf-note" id="wf4"><strong>Exploratory data analysis (EDA):</strong> Sketch preliminary questions with clear actions on targets, combine numbers and charts, and spot patterns or anomalies—<em>so I only model relationships that are actually meaningful.</em></div>
+    <div class="wf-note" id="wf5"><strong>Limitations &amp; ethics:</strong> Flag gaps in concept, coverage, resolution, and meaning, plus privacy and ethical constraints, then refine the research questions—<em>so conclusions never overclaim what the data can truly support.</em></div>
+    <div class="wf-note" id="wf6"><strong>Statistical modelling:</strong> Compare and select between models for the question, check assumptions, apply correction methods, and validate results with cross-checks—<em>so findings stay valid and reliable.</em></div>
+    <div class="wf-note" id="wf7"><strong>Communicate findings:</strong> Build clear, honest visualizations that lead with the finding and adhere to best design principles, conveying potential data-driven solutions and the trade-offs that come with it—<em>so readers can trust the takeaway and act on them.</em></div>
+  </div>
+  <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+    <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+      I also keep a detailed reference for each stage of the workflow, including key chart and dashboard design principles.
+    </p>
+    <a class="btn-primary-c" href="workflow.qmd">Read my full workflow and design principles document →</a>
   </div>
 </section>
 
